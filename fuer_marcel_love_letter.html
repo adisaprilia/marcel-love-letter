@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5eee5">
+<title>Für Marcel ❤️</title>
+<style>
+  :root { --paper:#fffdf9; --ink:#55483f; --muted:#9a8879; --rose:#c58d88; --bg:#f4ece3; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; display:grid; place-items:center; padding:28px 16px;
+    color:var(--ink); background:radial-gradient(circle at 20% 15%,#fffaf3 0,transparent 35%),
+      linear-gradient(145deg,#f6eee5,#eee1d5);
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  .wrap { width:min(680px,100%); text-align:center; }
+  .eyebrow { font:600 11px/1.5 Arial,sans-serif; letter-spacing:.24em; color:var(--muted); }
+  h1 { font-size:clamp(34px,8vw,54px); font-weight:400; margin:12px 0 8px; }
+  .intro { color:#8d7a6b; font:14px/1.7 Arial,sans-serif; margin:0 auto 34px; }
+  .envelope-area { height:230px; display:grid; place-items:center; perspective:1000px; }
+  .envelope {
+    position:relative; width:min(330px,84vw); height:195px; cursor:pointer;
+    border:0; background:transparent; padding:0; filter:drop-shadow(0 16px 18px #8a6e5c25);
+    transition:transform .3s ease;
+  }
+  .envelope:hover { transform:translateY(-5px); }
+  .env-back { position:absolute; inset:0; background:#d9b8a7; border-radius:7px; }
+  .letter-peek {
+    position:absolute; left:8%; width:84%; height:82%; top:4%; background:#fffdf9;
+    border-radius:3px; transition:transform .8s ease; display:grid; place-items:center;
+    color:#b17d78; font-size:25px;
+  }
+  .env-front {
+    position:absolute; inset:0; background:#e8cdbd;
+    clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);
+    border-radius:7px;
+  }
+  .env-flap {
+    position:absolute; inset:0; background:#d2a995;
+    clip-path:polygon(0 0,100% 0,50% 59%);
+    transform-origin:top; transition:transform .75s ease; z-index:3;
+  }
+  .seal {
+    position:absolute; z-index:4; left:50%; top:55%; transform:translate(-50%,-50%);
+    width:43px; height:43px; border-radius:50%; display:grid; place-items:center;
+    color:white; background:#b97876; font-size:19px; box-shadow:0 2px 6px #79504b35;
+    transition:opacity .3s ease;
+  }
+  .envelope.open .env-flap { transform:rotateX(180deg); z-index:0; }
+  .envelope.open .letter-peek { transform:translateY(-78px); }
+  .envelope.open .seal { opacity:0; }
+  .hint { font:12px Arial,sans-serif; color:#9a8879; margin-top:3px; }
+  .letter {
+    display:none; text-align:left; background:var(--paper); padding:clamp(24px,6vw,48px);
+    margin:18px auto 0; max-width:620px; border:1px solid #eadfd4;
+    box-shadow:0 16px 45px #806b5720; animation:appear .9s ease both;
+  }
+  .letter.visible { display:block; }
+  @keyframes appear { from {opacity:0; transform:translateY(18px)} to {opacity:1;transform:none} }
+  .letter h2 { text-align:center; font-size:clamp(23px,5vw,31px); font-weight:400; line-height:1.3; margin:0 0 28px; }
+  .letter p { font-size:16px; line-height:1.85; margin:0 0 17px; }
+  .letter .signoff { margin-top:28px; text-align:right; font-style:italic; color:#9a6f6b; }
+  .tiny-heart { color:#bc817c; }
+  .replay { border:1px solid #d8c2b4; color:#8c7064; background:transparent; border-radius:30px;
+    padding:11px 18px; margin-top:20px; cursor:pointer; font:12px Arial,sans-serif; }
+  @media (prefers-reduced-motion: reduce) { *,*::before,*::after {animation:none!important;transition:none!important;} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="eyebrow">DAY 09 · A LITTLE REMINDER</div>
+  <h1>Für Marcel <span class="tiny-heart">♥</span></h1>
+  <p class="intro">Manchmal braucht man nur eine kleine Erinnerung.<br>Diese hier ist für dich.</p>
+
+  <div class="envelope-area">
+    <button class="envelope" id="envelope" aria-label="Briefumschlag öffnen" aria-expanded="false">
+      <span class="env-back"></span>
+      <span class="letter-peek">Für dich ♥</span>
+      <span class="env-front"></span>
+      <span class="env-flap"></span>
+      <span class="seal">♥</span>
+    </button>
+  </div>
+  <div class="hint" id="hint">Klick auf den Umschlag, um deinen Brief zu öffnen</div>
+
+  <article class="letter" id="letter">
+    <h2>Für dich, wenn du mal wieder zu streng mit dir selbst bist <span class="tiny-heart">♥</span></h2>
+    <p>Lieber Marcel,</p>
+    <p>ich schreibe dir diesen Brief, weil mir in letzter Zeit ein paar Mal aufgefallen ist, wie oft du enttäuscht oder sogar wütend auf dich selbst bist, wenn etwas nicht so läuft, wie du es dir vorgestellt hast.</p>
+    <p>Und ich weiß, solche Gefühle sind völlig normal. Jeder ist mal frustriert, enttäuscht oder unzufrieden mit sich selbst. Aber irgendwie macht es mich ein bisschen traurig, das von dir zu hören. Haha, ich weiß auch nicht genau warum. Vielleicht, weil ich mir wünsche, dass du manchmal ein bisschen liebevoller mit dir selbst umgehen würdest – genauso liebevoll, wie du mit mir umgehst.</p>
+    <p>Ich weiß, dass du immer dein Bestes geben möchtest. Du möchtest Dinge richtig machen, möchtest, dass alles nach deinen Vorstellungen läuft, und möchtest auch die Menschen um dich herum glücklich und zufrieden machen.</p>
+    <p>Ich sehe das und ich bewundere deinen Ehrgeiz. Aber ich hoffe, du vergisst dabei nicht, dass du auch nur ein Mensch bist. Manchmal klappt etwas erst beim zweiten oder dritten Versuch und manchmal kann man einfach nicht das Ergebnis erreichen, das man sich gewünscht hat. Aber bitte mach dich deswegen nicht selbst fertig.</p>
+    <p>Du musst nicht immer alles richtig machen. Du musst nicht ständig beweisen, dass du etwas kannst. Und du musst auch nicht immer alle anderen zufriedenstellen. Manchmal reicht es einfach, dass du es versucht hast. Dass du dir Mühe gegeben hast. Und wenn etwas schiefgeht, dann ist das eben so. Du kannst daraus lernen, darüber lachen und es beim nächsten Mal anders machen.</p>
+    <p>Ich wünsche mir, dass du irgendwann genauso verständnisvoll mit dir selbst sein kannst, wie du es mit den Menschen bist, die du liebst.</p>
+    <p>Das Leben ist schon kompliziert genug. Mach es dir nicht noch schwerer, indem du selbst dein größter Kritiker bist. Und falls du es manchmal vergisst: Bei mir musst du nicht perfekt sein. Du musst mich nicht beeindrucken, nichts beweisen und auch nicht immer alles richtig machen. Ich mag dich auch an den Tagen, an denen du mit dir selbst nicht zufrieden bist.</p>
+    <p>Also, mein Schatz, sei bitte ein bisschen netter zu dir selbst. Du hast das genauso verdient wie alle anderen.</p>
+    <p class="signoff">Dein größter Fan,<br>nisa <span class="tiny-heart">♥</span></p>
+  </article>
+  <button class="replay" id="replay" hidden>Nochmal den Briefumschlag schließen</button>
+</main>
+<script>
+  const envelope = document.getElementById('envelope');
+  const letter = document.getElementById('letter');
+  const hint = document.getElementById('hint');
+  const replay = document.getElementById('replay');
+  envelope.addEventListener('click', () => {
+    envelope.classList.add('open');
+    envelope.setAttribute('aria-expanded', 'true');
+    hint.textContent = 'Ein kleiner Brief nur für dich ♥';
+    window.setTimeout(() => {
+      letter.classList.add('visible');
+      replay.hidden = false;
+      letter.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 650);
+  });
+  replay.addEventListener('click', () => {
+    letter.classList.remove('visible');
+    envelope.classList.remove('open');
+    envelope.setAttribute('aria-expanded', 'false');
+    replay.hidden = true;
+    hint.textContent = 'Klick auf den Umschlag, um deinen Brief zu öffnen';
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
